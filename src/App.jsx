@@ -16,11 +16,22 @@ function App() {
         console.log(error);
       });
   }, []);
-
+  const colors = [
+    "bg-red-100",
+    "bg-green-100",
+    "bg-blue-100",
+    "bg-yellow-100",
+    "bg-purple-100",
+  ];
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3  grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-3  grid-cols-3 gap-2">
       {users.map((user, index) => (
-        <div key={index} className="bg-white shadow-lg rounded-2xl p-6">
+        <div
+          key={index}
+          className={`shadow-lg rounded-2xl p-6 ${
+            colors[index % colors.length]
+          }`}
+        >
           <div className="flex items-center justify-center space-x-4">
             <img
               src={user.image}
@@ -35,7 +46,7 @@ function App() {
             </div>
           </div>
 
-          <div className="mt-4 space-y-2">
+          <div className="mt-4 space-y-2 ">
             <p>
               <span className="font-semibold  text-purple-600">Email:</span>{" "}
               {user.email}
